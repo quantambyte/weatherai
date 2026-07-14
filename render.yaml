@@ -1,0 +1,20 @@
+# Render blueprint. Push this repo, then "New +" -> "Blueprint" on Render and
+# point it here. Set WEATHERAI_API_KEY in the dashboard (it's marked sync:false).
+services:
+  - type: web
+    name: weatherai-dashboard
+    runtime: python
+    plan: free
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn config.wsgi:application"
+    envVars:
+      - key: WEATHERAI_API_KEY
+        sync: false
+      - key: WEATHERAI_BASE_URL
+        value: https://api.weather-ai.co
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: "3.11.15"

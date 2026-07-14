@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeatherAI Dashboard</title>
+  <meta name="description" content="A clean weather dashboard powered by the WeatherAI API." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="{% static 'weather/css/styles.css' %}" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">⛅</span>
+        <div>
+          <h1>WeatherAI Dashboard</h1>
+          <p class="tagline">Current conditions &amp; forecast, served through a Django API proxy.</p>
+        </div>
+      </div>
+
+      <form id="search-form" class="search" autocomplete="off" role="search">
+        <input
+          id="search-input"
+          type="text"
+          name="q"
+          placeholder="Search a city…  e.g. Nairobi"
+          aria-label="Search a city"
+        />
+        <button type="submit" aria-label="Search">Search</button>
+        <div class="units">
+          <label><input type="radio" name="units" value="metric" checked /> °C</label>
+          <label><input type="radio" name="units" value="imperial" /> °F</label>
+        </div>
+        <ul id="suggestions" class="suggestions" hidden></ul>
+      </form>
+    </header>
+
+    <main id="content">
+      <section id="status" class="status" aria-live="polite">
+        <p>Search for a city, or <button id="locate" class="linklike" type="button">use my location</button>.</p>
+      </section>
+
+      <section id="dashboard" hidden>
+        <div class="current card">
+          <div class="current-main">
+            <div class="current-icon" id="cur-icon">☀️</div>
+            <div>
+              <div class="current-place" id="cur-place">—</div>
+              <div class="current-temp"><span id="cur-temp">—</span></div>
+              <div class="current-cond" id="cur-cond">—</div>
+            </div>
+          </div>
+          <ul class="current-stats">
+            <li><span class="k">Wind</span><span class="v" id="cur-wind">—</span></li>
+            <li><span class="k">Direction</span><span class="v" id="cur-dir">—</span></li>
+            <li><span class="k">Updated</span><span class="v" id="cur-time">—</span></li>
+            <li><span class="k">Quota left</span><span class="v" id="cur-quota">—</span></li>
+          </ul>
+        </div>
+
+        <div id="ai-summary" class="card ai" hidden>
+          <h2>AI summary</h2>
+          <p id="ai-text"></p>
+        </div>
+
+        <h2 class="section-title">Daily forecast</h2>
+        <div id="daily" class="daily-grid"></div>
+
+        <h2 class="section-title">Hourly temperature</h2>
+        <div class="card chart-card">
+          <canvas id="hourly-chart" height="120"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Data via <strong>WeatherAI</strong> · geocoding via Open-Meteo · API key stays server-side.</span>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="{% static 'weather/js/app.js' %}"></script>
+</body>
+</html>
