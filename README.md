@@ -26,7 +26,6 @@ conditions, a 7-day forecast, and an hourly temperature chart.
 | Backend    | Django 5, gunicorn, WhiteNoise (static serving)    |
 | HTTP       | `requests` (pooled session, timeouts)              |
 | Frontend   | Vanilla JS + Chart.js (no build step)              |
-| Deployment | Render (`render.yaml` blueprint included)          |
 
 No database is used — the app is a stateless proxy + dashboard.
 
@@ -48,7 +47,7 @@ Requires Python 3.11+.
 
 ```bash
 # 1. Clone and enter the project
-git clone <your-repo-url> weatherai-dashboard
+git clone https://github.com/quantambyte/weatherai.git weatherai-dashboard
 cd weatherai-dashboard
 
 # 2. Create a virtual environment
@@ -81,16 +80,6 @@ Open http://127.0.0.1:8000 and search for a city.
 | `DJANGO_DEBUG`        |          | `True` locally, `False` in production              |
 | `ALLOWED_HOSTS`       | prod     | Comma-separated hostnames                          |
 
-## Deployment (Render)
-
-1. Push this repo to GitHub.
-2. On [Render](https://render.com): **New +** → **Blueprint**, select the repo.
-   Render reads `render.yaml`.
-3. When prompted, set **`WEATHERAI_API_KEY`** (it is intentionally not committed).
-4. Deploy. `build.sh` installs deps and runs `collectstatic`; gunicorn serves the app.
-
-`DJANGO_DEBUG=False`, a generated `DJANGO_SECRET_KEY`, and the Render hostname
-are wired up automatically by the blueprint.
 
 ## API endpoints (this app)
 
